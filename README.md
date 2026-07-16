@@ -2,16 +2,12 @@
 
 تطبيق احترافي لصناعة فيديوهات 8 ثواني
 
-## الإصدار الجديد
-- واجهة تسجيل دخول
-- واجهة مستخدم حديثة بـ CustomTkinter
+## المميزات الجديدة
+- لوجو Saifana المتحرك (يومض/ينبض)
+- واجهة تسجيل دخول أنيقة
 
 ### التشغيل:
 ```bash
-pip install customtkinter
+pip install customtkinter pillow
 python video8_gui.py
 ```
-
-**بيانات تسجيل الدخول التجريبية:**
-- Username: `admin`
-- Password: `1234`

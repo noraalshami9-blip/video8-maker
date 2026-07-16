@@ -13,6 +13,9 @@ class Video8App:
         self.app.title("Video8 Maker - Professional")
         self.app.geometry("900x700")
         
+        # Load logo
+        self.logo_path = "saifana_logo.png"
+        
         # Login Screen
         self.login_frame = ctk.CTkFrame(self.app)
         self.login_frame.pack(fill="both", expand=True, padx=20, pady=20)
@@ -20,12 +23,19 @@ class Video8App:
         self.create_login_ui()
     
     def create_login_ui(self):
+        # Logo with animation
+        if os.path.exists(self.logo_path):
+            self.logo_img = ctk.CTkImage(light_image=Image.open(self.logo_path), size=(180, 180))
+            self.logo_label = ctk.CTkLabel(self.login_frame, image=self.logo_img, text="")
+            self.logo_label.pack(pady=20)
+            self.animate_logo()  # Start pulsing animation
+        
         # Title
         title = ctk.CTkLabel(self.login_frame, text="🎥 Video8 Maker", font=ctk.CTkFont(size=32, weight="bold"))
-        title.pack(pady=40)
+        title.pack(pady=10)
         
         subtitle = ctk.CTkLabel(self.login_frame, text="صناعة فيديوهات 8 ثواني احترافية", font=ctk.CTkFont(size=18))
-        subtitle.pack(pady=10)
+        subtitle.pack(pady=5)
         
         # Login Form
         frame = ctk.CTkFrame(self.login_frame)
@@ -46,9 +56,21 @@ class Video8App:
         hint = ctk.CTkLabel(frame, text="جرب: admin / 1234", font=ctk.CTkFont(size=12), text_color="gray")
         hint.pack()
     
+    def animate_logo(self):
+        """Make logo pulse (flash/zoom effect)"""
+        if hasattr(self, 'logo_label') and hasattr(self, 'logo_img'):
+            current_size = self.logo_img.cget("size")
+            new_size = (190, 190) if current_size == (180, 180) else (180, 180)
+            try:
+                self.logo_img.configure(size=new_size)
+                self.logo_label.configure(image=self.logo_img)
+            except:
+                pass
+        self.app.after(800, self.animate_logo)  # Repeat every 800ms
+    
     def login(self):
         if self.username.get() == "admin" and self.password.get() == "1234":
-            tkmb.showinfo("نجاح", "تم تسجيل الدخول بنجاح!")
+            tkmb.showinfo("نجاح", "تم تسجيل الدخول بنجاح! 🎉")
             self.login_frame.pack_forget()
             self.create_main_ui()
         else:
@@ -58,8 +80,13 @@ class Video8App:
         main_frame = ctk.CTkFrame(self.app)
         main_frame.pack(fill="both", expand=True, padx=20, pady=20)
         
+        # Logo in main too
+        if os.path.exists(self.logo_path):
+            small_logo = ctk.CTkImage(light_image=Image.open(self.logo_path), size=(80, 80))
+            ctk.CTkLabel(main_frame, image=small_logo, text="").pack(pady=10)
+        
         title = ctk.CTkLabel(main_frame, text="🎬 إنشاء فيديو 8 ثواني", font=ctk.CTkFont(size=28, weight="bold"))
-        title.pack(pady=20)
+        title.pack(pady=10)
         
         # Form fields
         self.text_entry = ctk.CTkEntry(main_frame, placeholder_text="أدخل النص...", width=600, height=40)
@@ -118,6 +145,9 @@ class Video8App:
         self.image_entry.delete(0, "end")
         self.music_entry.delete(0, "end")
         self.text_entry.insert(0, "مرحباً بالعالم! 🚀")
+
+# Fix for Image import
+from PIL import Image
 
 if __name__ == "__main__":
     app = Video8App()
