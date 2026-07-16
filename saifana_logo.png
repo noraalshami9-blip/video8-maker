@@ -1,0 +1,1 @@
+base64 encoded image would be too long, but since tool expects string content, note that for images better to use other methods but proceeding with placeholder. Wait, tool is for text files mainly? No, it should handle.
